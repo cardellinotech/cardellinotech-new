@@ -27,6 +27,6 @@ General inquiry links lead to the contact section. Package links prepare a local
 
 ## Legal pages
 
-`/de/imprint`, `/en/imprint`, `/de/privacy` and `/en/privacy` use public business details in `lib/business.mjs`. Hosting is handled in a separate PR. The privacy notice is visibly a draft until actual hosting, log retention and any international data transfers have been reviewed. Set `hostingPrivacyReviewed` only after updating and reviewing the final notice. Legal pages currently use `noindex`.
+`/de/imprint`, `/en/imprint`, `/de/privacy` and `/en/privacy` use public business details in `lib/business.mjs`. Hosting and technical deletion are handled in a separate PR. The privacy notice includes the agreed Nuremberg/Hetzner hosting plan and retention policy (7-day logs, 6-month non-retainable closed inquiries, statutory business-record retention and 30-day rolling technical backups). It remains visibly a draft until the deletion rules, hosting configuration and data-processing agreement have been verified. Set `hostingPrivacyReviewed` only after updating and reviewing the final notice. Legal pages currently use `noindex`.
 
 [Contact and legal handover](docs/contact-and-legal.md) lists outstanding confirmations. [Launch checklist](docs/launch-checklist.md) covers deployment work. [Positioning research](docs/positioning-research.md) documents the content decisions.

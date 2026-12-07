@@ -18,8 +18,8 @@ export default function Legal({ en, page }: { en: boolean; page: LegalPage }) {
         {privacy && !business.hostingPrivacyReviewed && (
           <aside className="legal-draft" role="note">
             {en
-              ? 'Draft for the launch preparation. The hosting provider, its storage periods and any international data transfers will be specified before this website is published.'
-              : 'Entwurf zur Launch-Vorbereitung. Hostinganbieter, dessen Speicherfristen und mögliche Drittlandübermittlungen werden vor der Veröffentlichung ergänzt.'}
+              ? 'Draft: The retention periods below have been agreed for production. Automatic deletion, backup exclusions and the hosting configuration will be implemented and verified in a separate hosting PR. The data processing agreement must also be confirmed before publication.'
+              : 'Entwurf: Die folgenden Aufbewahrungsfristen sind für den Produktionsbetrieb beschlossen. Automatische Löschung, Backup-Ausnahmen und Hostingkonfiguration werden im separaten Hosting-PR eingerichtet und geprüft. Auch der Abschluss des Auftragsverarbeitungsvertrags ist vor Veröffentlichung noch zu bestätigen.'}
           </aside>
         )}
         {privacy ? <Privacy en={en} /> : <Imprint en={en} />}
@@ -76,8 +76,21 @@ function Privacy({ en }: { en: boolean }) {
           ? 'To deliver the website, the hosting service processes your IP address and technical request data. The purpose is to provide a working website and protect its operation. The legal basis is Article 6(1)(f) GDPR, our legitimate interest in providing a secure and reliable business website.'
           : 'Zur Auslieferung der Website verarbeitet der Hostingdienst deine IP-Adresse und technische Anfragedaten. Dies dient der Bereitstellung und dem Schutz des Betriebs. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: das berechtigte Interesse an einer sicheren und zuverlässigen geschäftlichen Website.'}</p>
         <p>{en
-          ? 'The specific hosting service and the scope and retention of its access logs will be documented when hosting is configured. This notice must be completed before the website goes live.'
-          : 'Der konkrete Hostingdienst sowie Umfang und Speicherdauer seiner Zugriffsprotokolle werden bei der Hosting-Einrichtung dokumentiert. Diese Hinweise müssen vor dem Livegang vervollständigt werden.'}</p>
+          ? 'Production hosting is planned with Hetzner Online GmbH, Industriestraße 25, 91710 Gunzenhausen, Germany, at the Nuremberg data centre in Germany. The actual logging configuration and data processing arrangements will be verified before publication.'
+          : 'Für den Produktionsbetrieb ist Hosting bei der Hetzner Online GmbH, Industriestraße 25, 91710 Gunzenhausen, Deutschland, am Rechenzentrumsstandort Nürnberg in Deutschland vorgesehen. Die tatsächliche Protokollierung und die Vereinbarungen zur Auftragsverarbeitung werden vor Veröffentlichung geprüft.'}</p>
+      </section>
+      <section>
+        <h2>{en ? 'Retention of technical logs' : 'Aufbewahrung technischer Protokolle'}</h2>
+        <p>{en
+          ? 'The following retention periods are planned for troubleshooting and the secure operation of the website:'
+          : 'Für die Fehleranalyse und den sicheren Betrieb der Website sind folgende Aufbewahrungsfristen vorgesehen:'}</p>
+        <ul>
+          <li>{en ? 'Nginx access logs containing IP addresses and technical request data: deletion within 7 days.' : 'Nginx-Zugriffsprotokolle mit IP-Adressen und technischen Anfragedaten: Löschung spätestens nach 7 Tagen.'}</li>
+          <li>{en ? 'Error and container logs: deletion within 7 days. Email contents, credentials and complete inquiry contents are excluded from logging.' : 'Fehler- und Containerprotokolle: Löschung spätestens nach 7 Tagen. E-Mail-Inhalte, Zugangsdaten und vollständige Anfrageinhalte werden nicht protokolliert.'}</li>
+        </ul>
+        <p>{en
+          ? 'If a specific security incident occurs, relevant log excerpts may be retained separately for as long as necessary to investigate the incident or establish, exercise or defend legal claims. This does not extend the retention of all logs.'
+          : 'Bei einem konkreten Sicherheitsvorfall können relevante Protokollausschnitte gesondert aufbewahrt werden, soweit und solange dies zur Aufklärung oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist. Die Aufbewahrung sämtlicher Protokolle wird dadurch nicht pauschal verlängert.'}</p>
       </section>
       <section>
         <h2>{en ? 'Email inquiries' : 'Kontaktaufnahme per E-Mail'}</h2>
@@ -88,15 +101,37 @@ function Privacy({ en }: { en: boolean }) {
           ? 'For inquiries aimed at entering into a contract with you, the legal basis is Article 6(1)(b) GDPR. For other business correspondence, including communication with company representatives, it is Article 6(1)(f) GDPR, our legitimate interest in handling business inquiries. You are not required to provide additional project information; without a way to contact you, we cannot answer.'
           : 'Bei Anfragen zur Anbahnung eines Vertrags mit dir ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage. Für andere geschäftliche Korrespondenz, auch mit Ansprechpartnern von Unternehmen, ist es Art. 6 Abs. 1 lit. f DSGVO: unser berechtigtes Interesse an der Bearbeitung geschäftlicher Anfragen. Zusätzliche Projektdaten musst du nicht angeben; ohne eine Kontaktmöglichkeit können wir nicht antworten.'}</p>
         <p>{en
-          ? 'Messages are retained for as long as needed to handle the inquiry and any resulting business relationship. They are then deleted unless statutory retention obligations or the establishment, exercise or defence of legal claims require continued retention.'
-          : 'Nachrichten werden so lange aufbewahrt, wie dies zur Bearbeitung der Anfrage und einer daraus entstehenden Geschäftsbeziehung erforderlich ist. Danach werden sie gelöscht, soweit nicht gesetzliche Aufbewahrungspflichten oder die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen eine weitere Speicherung erfordern.'}</p>
+          ? 'Non-binding initial inquiries that do not result in an engagement and contain no information subject to a retention obligation are deleted 6 months after the inquiry has been closed. Correspondence needed for an ongoing business relationship is retained for as long as necessary. Documents subject to statutory retention obligations are kept separately in the business archive for the applicable period. Data needed to establish, exercise or defend specific legal claims is retained only for as long as necessary.'
+          : 'Unverbindliche Erstkontakte, die nicht zu einem Auftrag führen und keine aufbewahrungspflichtigen Inhalte enthalten, werden 6 Monate nach Abschluss der Anfrage gelöscht. Für eine laufende Geschäftsbeziehung erforderliche Korrespondenz wird so lange wie notwendig aufbewahrt. Gesetzlich aufbewahrungspflichtige Unterlagen werden getrennt im Geschäftsarchiv für die jeweils geltende Frist aufbewahrt. Zur Geltendmachung, Ausübung oder Verteidigung konkreter Rechtsansprüche erforderliche Daten werden nur so lange wie dafür notwendig gespeichert.'}</p>
         {business.emailProvider && <p>{en ? 'Email service provider:' : 'E-Mail-Dienstleister:'} {business.emailProvider}.{' '}<a href="https://www.united-domains.de/unternehmen/datenschutz/">{en ? 'Provider privacy information' : 'Datenschutzhinweise des Anbieters'}</a></p>}
+      </section>
+      <section>
+        <h2>{en ? 'Statutory retention of business records' : 'Gesetzliche Aufbewahrung von Geschäftsunterlagen'}</h2>
+        <p>{en
+          ? 'Where statutory retention obligations apply, records are retained on the basis of Article 6(1)(c) GDPR. The periods depend on the content of the record, including when it is an email:'
+          : 'Soweit gesetzliche Aufbewahrungspflichten bestehen, erfolgt die Speicherung auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO. Maßgeblich ist der Inhalt der Unterlage, auch bei E-Mails:'}</p>
+        <ul>
+          <li>{en ? 'Business correspondence subject to a retention obligation: generally 6 years.' : 'Aufbewahrungspflichtige geschäftliche Korrespondenz: regelmäßig 6 Jahre.'}</li>
+          <li>{en ? 'Invoices and accounting vouchers: generally 8 years.' : 'Rechnungen und Buchungsbelege: regelmäßig 8 Jahre.'}</li>
+        </ul>
+        <p>{en
+          ? 'The periods generally begin at the end of the relevant calendar year, for example when a business letter was received or sent or an invoice was issued. Other statutory requirements and extensions, including those resulting from pending tax proceedings, remain applicable.'
+          : 'Die Fristen beginnen grundsätzlich mit dem Ende des maßgeblichen Kalenderjahres, etwa des Empfangs oder Versands eines Geschäftsbriefs oder der Ausstellung einer Rechnung. Abweichende gesetzliche Vorgaben und Verlängerungen, insbesondere aufgrund offener steuerlicher Verfahren, bleiben unberührt.'}</p>
+      </section>
+      <section>
+        <h2>{en ? 'Technical backups' : 'Technische Sicherungen'}</h2>
+        <p>{en
+          ? 'Technical backups are planned on a rolling basis and will be overwritten or deleted within 30 days. Logs subject to the 7-day deletion period are excluded from longer-lived backups so that backups do not extend their retention. The business archive for records subject to statutory retention is separate from these rolling technical backups.'
+          : 'Für technische Sicherungen ist eine rollierende Aufbewahrung vorgesehen; sie werden spätestens nach 30 Tagen überschrieben oder gelöscht. Protokolldaten mit einer Löschfrist von 7 Tagen werden von längerfristigen Sicherungen ausgenommen, damit sich ihre Aufbewahrung dadurch nicht verlängert. Das Geschäftsarchiv für gesetzlich aufbewahrungspflichtige Unterlagen ist von diesen rollierenden technischen Sicherungen getrennt.'}</p>
+        <p>{en
+          ? 'Other data already deleted from the active system may remain in an existing backup until it is overwritten or deleted, for no more than a further 30 days. It is not used for ongoing business purposes. Following a restoration, previously deleted data must be removed again before the restored data is returned to regular use.'
+          : 'Andere bereits im aktiven System gelöschte Daten können bis zur Überschreibung oder Löschung noch in einer bestehenden Sicherung enthalten sein, höchstens für weitere 30 Tage. Sie werden nicht für laufende Geschäftszwecke verwendet. Nach einer Wiederherstellung müssen zuvor gelöschte Daten erneut entfernt werden, bevor der wiederhergestellte Bestand regulär genutzt wird.'}</p>
       </section>
       <section>
         <h2>{en ? 'Service providers and transfers' : 'Dienstleister und Übermittlungen'}</h2>
         <p>{en
-          ? 'Hosting and email providers receive personal data to the extent necessary to provide their services. Other recipients may include authorities where disclosure is legally required or parties involved in establishing or defending legal claims. Any transfer outside the EEA must meet the requirements of Chapter V GDPR. The hosting-specific information will be completed before publication.'
-          : 'Hosting- und E-Mail-Dienstleister erhalten personenbezogene Daten, soweit dies für ihre Leistungen erforderlich ist. Weitere Empfänger können Behörden bei gesetzlicher Verpflichtung sowie Beteiligte an der Geltendmachung oder Verteidigung von Rechtsansprüchen sein. Eine Übermittlung außerhalb des EWR muss die Voraussetzungen von Kapitel V DSGVO erfüllen. Die hostingbezogenen Angaben werden vor Veröffentlichung ergänzt.'}</p>
+          ? 'Hosting and email providers receive personal data to the extent necessary to provide their services. Other recipients may include authorities where disclosure is legally required or parties involved in establishing or defending legal claims. Any transfer outside the EEA must meet the requirements of Chapter V GDPR. The actual hosting configuration and any international transfers will be checked before publication.'
+          : 'Hosting- und E-Mail-Dienstleister erhalten personenbezogene Daten, soweit dies für ihre Leistungen erforderlich ist. Weitere Empfänger können Behörden bei gesetzlicher Verpflichtung sowie Beteiligte an der Geltendmachung oder Verteidigung von Rechtsansprüchen sein. Eine Übermittlung außerhalb des EWR muss die Voraussetzungen von Kapitel V DSGVO erfüllen. Die tatsächliche Hostingkonfiguration und mögliche Drittlandübermittlungen werden vor Veröffentlichung geprüft.'}</p>
       </section>
       <section>
         <h2>{en ? 'Cookies, analytics and embedded content' : 'Cookies, Reichweitenmessung und eingebundene Inhalte'}</h2>
