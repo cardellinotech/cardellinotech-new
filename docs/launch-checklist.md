@@ -44,6 +44,8 @@ Die Geschäftsdaten und der Mailanbieter wurden vom Nutzer bestätigt; die Seite
 
 ## 3. Hosting und Domain — separater PR
 
+**Vorbereitung vom 7. Dezember 2026:** `cardellino.tech` und derselbe VPS wie DKF sind bestätigt. Docker/Compose, eigener Nginx-VHost, zeitliche Log-Löschung, manuell gesperrtes Deployment und Rückweg liegen im separaten Hosting-Branch. Einrichtung und tatsächlicher Produktionsnachweis bleiben offen. Anleitung: [Hosting-Runbook](deployment-hetzner.md).
+
 Der Nutzer hat den Hostingweg aus dem DKF-Projekt gewählt: Hetzner-VPS mit Docker, Nginx auf dem Host und certbot/Let's Encrypt. Die erfolgreichen Vercel-PR-Vorschauen sind keine Entscheidung für den Produktionsanbieter. Die Umsetzung und Veröffentlichung bleiben ausdrücklich einem separaten Hosting-PR vorbehalten.
 
 - [ ] 🤝 **Hetzner-Betrieb und Deployment vorbereiten — ca. 1–2 Stunden.** Im Hetzner-Konto den vorgesehenen Server und dessen Standort prüfen und einen zur Verarbeitung passenden AV-Vertrag kontrollieren bzw. abschließen. GitHub Actions soll ein Containerimage über GHCR bereitstellen; GHCR ist die GitHub-Ablage für Containerimages. Die App läuft hinter dem vorhandenen Nginx und ist nur lokal auf dem Server erreichbar. Serverzugriff, Containername, Port und Dateipfade müssen von bestehenden Anwendungen getrennt sein. Für diese Website ist keine Datenbank nötig. Kosten ergeben sich aus dem tatsächlichen Serververtrag; es wird kein zusätzlicher Server ohne Entscheidung bestellt.
@@ -56,7 +58,7 @@ Der Nutzer hat den Hostingweg aus dem DKF-Projekt gewählt: Hetzner-VPS mit Dock
 
 ## 4. Auffindbarkeit und finale Abnahme
 
-- [ ] 🤖 **Metadaten und Suchmaschinen-Grundlagen ergänzen — ca. 1 Stunde.** Titel, Beschreibung, Sprachseiten und Favicon existieren. Es fehlen insbesondere eine an der Hauptdomain ausgerichtete Basis-URL, eindeutige Hauptadressen pro Sprachseite, Sitemap, robots.txt und ein Vorschaubild für geteilte Links. Eine Sitemap listet Suchmaschinen die veröffentlichten Seiten auf; robots.txt steuert Crawling und ist kein Zugriffsschutz.
+- [ ] 🤖 **Metadaten und Suchmaschinen-Grundlagen ergänzen — ca. 1 Stunde.** Titel, Beschreibung, Sprachseiten und Favicon existieren. Basis-URL, Canonicals und Sprachalternativen für cardellino.tech sind im Hosting-PR vorbereitet. Es fehlen noch Sitemap, robots.txt und ein Vorschaubild für geteilte Links. Eine Sitemap listet Suchmaschinen die veröffentlichten Seiten auf; robots.txt steuert Crawling und ist kein Zugriffsschutz.
 
   > Ergänze nach Festlegung der Produktionsdomain metadataBase, selbstreferenzierende Canonical-URLs für /de und /en, konsistente Sprachalternativen, sitemap.xml, robots.txt und ein Open-Graph-Vorschaubild mit sprachlich passenden Titeln. Stelle sicher, dass Produktion indexierbar ist und Vorschauen nicht als Hauptadresse in Suchmaschinen landen.
 
@@ -78,7 +80,7 @@ Ein echtes Foto, ein freigegebenes anonymisiertes Projektbeispiel, strukturierte
 
 ## Kosten und offene Entscheidungen
 
-Für den beschriebenen Weg gelten die Kosten des gewählten bzw. vorhandenen Hetzner-Servers sowie Domain und Geschäftspostfach nach bestehenden Verträgen. Die genaue Serverwahl und damit zusätzliche monatliche Kosten sind noch nicht bestätigt. Kein neues Datenbank-, Zahlungs-, Kalender- oder E-Mail-API-Abonnement ist für den E-Mail-Anfrageweg erforderlich. Die Geschäftsadresse in Herrenberg und hello@cardellino.tech bei united-domains sind bestätigt.
+Für den beschriebenen Weg gelten die Kosten des gewählten bzw. vorhandenen Hetzner-Servers sowie Domain und Geschäftspostfach nach bestehenden Verträgen. Der vorhandene DKF-VPS in Nürnberg ist bestätigt; es wird kein zusätzlicher Server vorgesehen. Zusätzliche Kosten durch Kapazitätsanpassungen nur nach gesonderter Entscheidung. Kein neues Datenbank-, Zahlungs-, Kalender- oder E-Mail-API-Abonnement ist für den E-Mail-Anfrageweg erforderlich. Die Geschäftsadresse in Herrenberg und hello@cardellino.tech bei united-domains sind bestätigt.
 
 ## Quellen
 
