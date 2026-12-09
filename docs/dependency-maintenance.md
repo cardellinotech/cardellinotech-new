@@ -32,3 +32,7 @@ ESLint bleibt auf dem neuesten kompatiblen 9er-Zweig: Die derzeitigen React-, Im
 - [Next.js Upgrade-Dokumentation](https://nextjs.org/docs/app/guides/upgrading/version-16)
 - Offizielle npm-Paketmetadaten und `npm audit` für die tatsächlich installierte Lockdatei.
 - [minimatch Advisory GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+
+## Hosting-Prüfung, 7. Dezember 2026
+
+Der erneute vollständige Audit meldete neue Befunde in den Entwicklungsabhängigkeiten cross-spawn (kritisch, Windows-Kommandoinjektion) und minimatch (hoch, Musterverarbeitung). Die Laufzeitabhängigkeiten waren ohne Befund. Gezieltes `npm update cross-spawn minimatch` aktualisiert cross-spawn auf 7.1.2, das bestehende minimatch-Override auf 11.0.10 und dessen Hilfspaket auf 1.1.0; keine Änderung direkter Abhängigkeitsbereiche. Anschließend wieder 0 bekannte Schwachstellen im vollständigen Audit. Der Hosting-Workflow ergänzt Scans des tatsächlichen Laufzeitimages für beide CPU-Architekturen.

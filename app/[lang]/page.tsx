@@ -7,7 +7,7 @@ import Pipeline from '../../components/pipeline';
 import Contact from '../../components/contact';
 import Footer from '../../components/footer';
 export function generateStaticParams(){return [{lang:'de'},{lang:'en'}];}
-export async function generateMetadata({params}:{params:Promise<{lang:string}>}):Promise<Metadata>{const {lang}=await params;return {title:lang==='en'?'CardellinoTech — Ship reliably without your own platform team.':'CardellinoTech — Zuverlässig releasen ohne eigenes Plattformteam.',description:lang==='en'?'DevOps for software and SaaS teams without their own platform team. From a prioritized roadmap to tested deployments and ongoing maintenance.':'DevOps für Software- und SaaS-Teams ohne eigenes Plattformteam. Von der priorisierten Roadmap über geprüfte Deployments bis zur laufenden Betreuung.',alternates:{languages:{de:'/de',en:'/en'}}};}
+export async function generateMetadata({params}:{params:Promise<{lang:string}>}):Promise<Metadata>{const {lang}=await params;return {title:lang==='en'?'CardellinoTech — Ship reliably without your own platform team.':'CardellinoTech — Zuverlässig releasen ohne eigenes Plattformteam.',description:lang==='en'?'DevOps for software and SaaS teams without their own platform team. From a prioritized roadmap to tested deployments and ongoing maintenance.':'DevOps für Software- und SaaS-Teams ohne eigenes Plattformteam. Von der priorisierten Roadmap über geprüfte Deployments bis zur laufenden Betreuung.',alternates:{canonical:lang==='en'?'/en':'/de',languages:{de:'/de',en:'/en','x-default':'/de'}}};}
 export default async function Page({params}:{params:Promise<{lang:string}>}) {
  const {lang}=await params; if(!['de','en'].includes(lang))notFound(); const en=lang==='en';
  const services=en?[

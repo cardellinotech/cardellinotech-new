@@ -1,0 +1,13 @@
+[Unit]
+Description=Rotate only CardellinoTech logs (maximum seven days)
+After=systemd-tmpfiles-setup.service
+RequiresMountsFor=/run/cardellinotech
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/logrotate --state /run/cardellinotech/logrotate.state /etc/cardellinotech-logrotate.conf
+ProtectSystem=strict
+ReadWritePaths=/run/cardellinotech
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true
