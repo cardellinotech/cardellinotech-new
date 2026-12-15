@@ -5,7 +5,7 @@ Dieser PR ergänzt die Website aus PR #6; solange #6 offen ist, hat dieser PR de
 
 ## Architektur und Grenzen
 
-`cardellino.tech` und `www.cardellino.tech` → vorhandener Host-Nginx mit Let's Encrypt → **127.0.0.1:3001** → eigener Compose-Stack `cardellinotech` in **/opt/cardellinotech**. `www` leitet auf die Hauptdomain um. DKF behält seinen Stack, Port 3000, seine Datenbank und Konfiguration. Kein neuer Server, keine Datenbank, kein SMTP-Versand: Kontakt bleibt ein E-Mail-Link zu united-domains.
+`cardellino.tech` und `www.cardellino.tech` → vorhandener Host-Nginx mit Let's Encrypt → **127.0.0.1:3004** → eigener Compose-Stack `cardellinotech` in **/opt/cardellinotech**. `www` leitet auf die Hauptdomain um. DKF behält seinen Stack, Port 3000, seine Datenbank und Konfiguration. Kein neuer Server, keine Datenbank, kein SMTP-Versand: Kontakt bleibt ein E-Mail-Link zu united-domains.
 
 Das Image enthält den Next.js-Standalone-Build, läuft als UID 1000 mit schreibgeschütztem Dateisystem und begrenzten CPU-/RAM-/Prozessressourcen. Native Builds für AMD64 und ARM64 testen auch die Bildoptimierung mit sharp. Images haben vollständige Commit-SHAs als Tags; kein produktives `latest`. Der Rollout ersetzt einen einzelnen Container; eine kurze Unterbrechung ist möglich. Es gibt keine Zero-Downtime-Zusage.
 
@@ -15,7 +15,7 @@ Diese Schritte werden erst nach Freigabe auf dem VPS ausgeführt. Vorhandene DKF
 
 - Bestehenden Hetzner-VPS und Standort Nürnberg im Konto bestätigen; AVV selbst abschließen/prüfen. `lib/business.mjs: hostingPrivacyReviewed` bleibt bis zur tatsächlichen Prüfung `false`.
 - Ubuntu mit systemd, Docker Engine + Compose **≥ 2.24.4**, Nginx, certbot mit nginx-Plugin und logrotate voraussetzen. Fehlende Pakete gezielt installieren, keine pauschalen Updates im Installationsskript.
-- Freien Port 3001, Ressourcen und bestehende Domains erfassen: `sudo ss -ltnp`, `free -h`, `df -h`, `docker compose ls`, `sudo nginx -T`. Ausgabe kann private Konfiguration enthalten: nicht ins Repository oder Chat kopieren. DKF und ggf. WordPress vor und nach Einrichtung per HTTPS prüfen.
+- Freien Port 3004, Ressourcen und bestehende Domains erfassen: `sudo ss -ltnp`, `free -h`, `df -h`, `docker compose ls`, `sudo nginx -T`. Ausgabe kann private Konfiguration enthalten: nicht ins Repository oder Chat kopieren. DKF und ggf. WordPress vor und nach Einrichtung per HTTPS prüfen.
 - Bestehende Backup-/Snapshot- und Log-Export-Regeln prüfen. Für CardellinoTech gelten höchstens 30 Tage für rollierende technische Sicherungen; diese Website hat keine persistente Datenbank. Quellcode, Build und Konfiguration sind reproduzierbar. Keine neuen personenbezogenen App-Backups nötig.
 - `/run` muss tmpfs sein und Swap deaktiviert sein: `findmnt /run`, `swapon --show`. Bei vorhandenem Swap **nicht automatisch abschalten**; zuerst Kapazität und Folgen für DKF klären. Der Installer stoppt in diesem Fall. RAM-Logs dürfen auch nicht durch RAM-Snapshots, Crash-Dumps, Log-Exporter oder längere Sicherungen kopiert werden.
 - Vercel-Integration prüfen: ein Merge nach `main` könnte dort weiterhin eine Veröffentlichung auslösen. Eine bestehende Produktivverbindung gezielt im Konto umstellen, bevor die Domain umzieht; Vorschauen dürfen bleiben.
@@ -106,7 +106,7 @@ Auf dem VPS als Deploy-Benutzer (vorherigen Stand nicht per Image-Prune entferne
 cd /opt/cardellinotech
 export APP_TAG=$(cat previous-sha)
 docker compose up -d --no-deps --pull never app
-curl -fsS http://127.0.0.1:3001/api/health
+curl -fsS http://127.0.0.1:3004/api/health
 curl -fsS https://cardellino.tech/de >/dev/null
 printf '%s\n' "$APP_TAG" > current-sha
 ```
