@@ -33,4 +33,4 @@ General inquiry links lead to the contact section. Package links prepare a local
 
 ## Hetzner hosting
 
-The separate hosting setup targets **cardellino.tech** on the existing DKF VPS. It uses its own Compose project and loopback port 3001, a standalone non-root image, a dedicated nginx vhost, bounded RAM logs with daily deletion, and manually gated GitHub deployments. No live server or DNS changes are performed by this PR. See [the setup, verification and rollback runbook](docs/deployment-hetzner.md). The privacy review flag remains false until the actual server setup and DPA have been verified.
+The separate hosting setup targets **cardellino.tech** on the existing DKF VPS. It uses its own Compose project and loopback port 3004, a standalone non-root image, a dedicated nginx vhost, bounded RAM logs with daily deletion, and manually gated GitHub deployments. No live server or DNS changes are performed by this PR. See [the setup, verification and rollback runbook](docs/deployment-hetzner.md). The privacy review flag remains false until the actual server setup and DPA have been verified.

@@ -27,7 +27,7 @@ healthy() {
   for ((attempt=0; attempt<30; attempt++)); do
     id=$(docker compose ps -q app)
     state=$(docker inspect --format '{{.State.Health.Status}}' "$id" 2>/dev/null || true)
-    if [[ $state == healthy ]] && curl --fail --silent --max-time 5 http://127.0.0.1:3001/api/health >/dev/null; then
+    if [[ $state == healthy ]] && curl --fail --silent --max-time 5 http://127.0.0.1:3004/api/health >/dev/null; then
       return 0
     fi
     sleep 3
