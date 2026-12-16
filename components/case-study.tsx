@@ -27,6 +27,22 @@ export default function CaseStudy({ en }: { en: boolean }) {
       })}</div>
       <div className="case-foot">
         <div className="case-stack"><span>{c.stackLabel}</span><ul>{c.stack.map(tool => <li key={tool}>{tool}</li>)}</ul></div>
+      </div>
+      {c.more.map((brief, index) => {
+        const titleId = `case-brief-${index + 1}-title`;
+        return <article className="case-brief" key={brief.title} aria-labelledby={titleId}>
+          <span className="service-label">{brief.label}</span>
+          <h3 id={titleId}>{brief.title}</h3>
+          <dl className="case-brief-facts">{brief.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
+          <dl className="case-brief-steps">
+            <div><dt>{c.rowLabels.challenge}</dt><dd>{brief.challenge}</dd></div>
+            <div><dt>{c.rowLabels.approach}</dt><dd>{brief.approach}</dd></div>
+            <div className="case-result"><dt>{c.rowLabels.result}</dt><dd>{brief.result}</dd></div>
+          </dl>
+          <div className="case-stack"><span>{c.stackLabel}</span><ul>{brief.stack.map(tool => <li key={tool}>{tool}</li>)}</ul></div>
+        </article>;
+      })}
+      <div className="case-end">
         <div className="case-note"><p>{c.note}</p><a href="#contact" className="text-link">{c.cta}<ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
     </div>

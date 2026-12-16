@@ -1401,7 +1401,7 @@ h2 {
   padding-left:0}
 .case-facts>div:last-child {
   border-right:0}
-.case-facts dt,.case-steps dt {
+.case-facts dt,.case-steps dt,.case-brief-facts dt,.case-brief-steps dt {
   font-size:10px;
   color:var(--muted)}
 .case-facts dd {
@@ -1507,6 +1507,55 @@ h2 {
   .case-stack {
     flex-direction:column;
     gap:8px}
+}
+
+/* Case study: weiteres Projekt */
+.case-brief {
+  margin-top:40px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px 26px 26px;
+  background:var(--white)}
+.case-brief h3 {
+  font-size:19px;
+  margin-bottom:18px}
+.case-brief-facts {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 40px;
+  margin:0 0 22px}
+.case-brief-facts dd {
+  margin:3px 0 0;
+  font-size:13px;
+  font-weight:550}
+.case-brief-steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  margin:0}
+.case-brief-steps dd {
+  margin:3px 0 0;
+  font-size:13px;
+  line-height:1.75}
+.case-brief-steps .case-result {
+  margin-top:0}
+.case-brief .case-stack {
+  margin-top:22px}
+.case-end {
+  margin-top:30px}
+.case-end .case-note {
+  max-width:none}
+@media(max-width:1100px) {
+  .case-brief {
+    padding:26px 20px 22px}
+}
+@media(max-width:850px) {
+  .case-brief-steps {
+    grid-template-columns:1fr}
+}
+@media(max-width:600px) {
+  .case-brief-facts {
+    flex-direction:column}
 }
 
 /* Header: Platz für fünf Menüpunkte */
