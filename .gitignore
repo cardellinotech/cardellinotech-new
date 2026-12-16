@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# local case study denylist (client terms, never commit)
+/.case-study-denylist*
