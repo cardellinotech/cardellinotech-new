@@ -76,7 +76,7 @@ Der Nutzer hat den Hostingweg aus dem DKF-Projekt gewählt: Hetzner-VPS mit Dock
 
 ## Optional nach dem Erstlaunch
 
-Ein echtes Foto, ein freigegebenes anonymisiertes Projektbeispiel, strukturierte Daten, Search-Console-Anbindung und datensparsame Erfolgsmessung können Vertrauen und Auffindbarkeit verbessern. Sie blockieren den einfachen Erstlaunch nicht. Zahlen zu Einsparungen, Verfügbarkeit oder Kundenerfolgen nur mit belastbaren Nachweisen veröffentlichen.
+Ein echtes Foto, ein freigegebenes anonymisiertes Projektbeispiel, strukturierte Daten, Search-Console-Anbindung und datensparsame Erfolgsmessung können Vertrauen und Auffindbarkeit verbessern. Sie blockieren den einfachen Erstlaunch nicht. Zahlen zu Einsparungen, Verfügbarkeit oder Kundenerfolgen nur mit belastbaren Nachweisen veröffentlichen. Umgesetzt: das anonymisierte Projektbeispiel als Sektion „Aus der Praxis“ (Dezember 2026, siehe `docs/positioning-research.md`).
 
 ## Kosten und offene Entscheidungen
 
