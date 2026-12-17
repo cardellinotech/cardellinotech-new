@@ -70,9 +70,9 @@ Das vom Nutzer bereitgestellte Porträt wird lokal als optimierte WebP-Datei ohn
 
 ## Case Study (Dezember 2026)
 
-Die Sektion „Aus der Praxis“ (`#case-study`, direkt nach den Leistungen) zeigt ein anonymisiertes Projektbeispiel aus einem abgeschlossenen Projekt für eine US-Plattform für Online-Gaming (2024–2026). Vier Karten belegen je eine Leistung mit Ausgangslage, Umsetzung und Ergebnis. Die Inhalte liegen in `lib/case-study.ts`.
+Die Sektion „Aus der Praxis“ (`#case-study`, direkt nach den Leistungen) zeigt ein anonymisiertes Projektbeispiel aus einem abgeschlossenen Projekt für eine US-Plattform für Online-Gaming (2024–2026). Vier Karten belegen je eine Leistung mit Ausgangslage, Umsetzung und Ergebnis. Die Inhalte liegen in `lib/case-study.ts`. Darunter folgt ein kompaktes zweites Projekt: der Neuaufbau einer GCP-Plattform für eine Fintech-Plattform für Auszahlungen (2023), mit Eckdaten, Ausgangslage, Umsetzung und Ergebnis in einem Block.
 
 - Anonymisierung: keine Kunden-, Produkt-, Team- oder Partnernamen, keine internen Repository-Namen, Projekt-IDs, Hostnamen oder IP-Adressen. Weil dieses Repository öffentlich ist, gilt das auch für Commits und Pull Requests.
-- Belegpflicht: Jede Aussage und jede Zahl ist in der Git-Historie oder der Konfiguration des Kundenprojekts belegt. Die Belegliste liegt bewusst außerhalb dieses Repositorys.
+- Belegpflicht: Jede Aussage und jede Zahl ist in der Git-Historie oder der Konfiguration des jeweiligen Kundenprojekts belegt. Die Belegliste liegt bewusst außerhalb dieses Repositorys.
 - Weiterhin keine Compliance-, Einspar- oder Verfügbarkeitsversprechen.
 - `tests/case-study.test.mjs` prüft, dass DE und EN dieselbe Struktur haben und keine technischen Kennungen enthalten. Kundennamen prüft der Test gegen eine lokale, nicht versionierte Sperrliste (`.case-study-denylist`).

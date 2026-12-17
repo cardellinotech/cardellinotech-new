@@ -9,6 +9,16 @@ export type CaseStudyCard = {
   result: string;
 };
 
+export type CaseStudyBrief = {
+  label: string;
+  title: string;
+  facts: { label: string; value: string }[];
+  challenge: string;
+  approach: string;
+  result: string;
+  stack: string[];
+};
+
 export type CaseStudy = {
   eyebrow: string;
   title: [string, string];
@@ -18,11 +28,14 @@ export type CaseStudy = {
   cards: CaseStudyCard[];
   stackLabel: string;
   stack: string[];
+  more: CaseStudyBrief[];
   note: string;
   cta: string;
 };
 
 const stack = ['Google Cloud', 'Kubernetes', 'Flux', 'Helm', 'Terraform & Terragrunt', 'Atlantis', 'KEDA', 'Prometheus', 'Grafana', 'OpenTelemetry', 'PagerDuty', 'k6', 'GitLab CI'];
+
+const briefStack = ['Google Cloud', 'GKE', 'Terraform', 'Cloud SQL', 'Helm', 'cert-manager', 'external-dns', 'ingress-nginx', 'Keycloak', 'Cloud Build', 'GitLab CI', 'tflint'];
 
 const german: CaseStudy = {
   eyebrow: 'Aus der Praxis',
@@ -71,7 +84,22 @@ const german: CaseStudy = {
   ],
   stackLabel: 'Eingesetzte Tools',
   stack,
-  note: 'Kunde anonymisiert. Details gern im Gespräch.',
+  more: [
+    {
+      label: 'Weiteres Projekt',
+      title: 'Von der ersten App zur gemeinsamen Plattform.',
+      facts: [
+        { label: 'Kunde', value: 'Fintech-Plattform für Auszahlungen' },
+        { label: 'Zeitraum', value: '2023' },
+        { label: 'Rolle', value: 'Freelance DevOps & Platform Engineer' },
+      ],
+      challenge: 'Eine Web-App für Auszahlungen mit Backend, Frontend, Keycloak-Login und Elasticsearch sollte in der Google Cloud laufen.',
+      approach: 'Cluster, Netz, Cloud SQL und DNS als Terraform-Code, Zertifikate und DNS-Einträge automatisch über cert-manager und external-dns, Images aus Cloud Build. Daraus entstand eine gemeinsame Plattform mit privatem, regionalem GKE-Cluster, GitLab Agent und getesteten CI-Vorlagen für Terraform.',
+      result: 'Die Datenbanken waren nur intern erreichbar, und external-dns kam per Workload Identity ohne Schlüsseldatei aus. Terraform-Code durchlief Format-Check, Validierung und tflint, bevor Plan und Apply liefen.',
+      stack: briefStack,
+    },
+  ],
+  note: 'Kunden anonymisiert. Details gern im Gespräch.',
   cta: 'Ähnliche Herausforderung? Projekt anfragen',
 };
 
@@ -122,11 +150,26 @@ const english: CaseStudy = {
   ],
   stackLabel: 'Tools used',
   stack,
-  note: 'Client anonymized. Happy to share more in a conversation.',
+  more: [
+    {
+      label: 'Another project',
+      title: 'From the first app to a shared platform.',
+      facts: [
+        { label: 'Client', value: 'Fintech platform for payouts' },
+        { label: 'Period', value: '2023' },
+        { label: 'Role', value: 'Freelance DevOps & Platform Engineer' },
+      ],
+      challenge: 'A payout web app with a backend, a frontend, Keycloak login and Elasticsearch needed to run on Google Cloud.',
+      approach: 'Cluster, network, Cloud SQL and DNS as Terraform code, with certificates and DNS records managed automatically by cert-manager and external-dns, and images built by Cloud Build. This grew into a shared platform with a private regional GKE cluster, the GitLab agent and tested CI templates for Terraform.',
+      result: 'The databases were reachable only internally, and external-dns used Workload Identity instead of a key file. Terraform code passed format checks, validation and tflint before plan and apply ran.',
+      stack: briefStack,
+    },
+  ],
+  note: 'Clients anonymized. Happy to share more in a conversation.',
   cta: 'Facing something similar? Let’s talk',
 };
 
-/** Anonymized case study. Every statement was checked against the client project; that evidence stays outside this public repository. */
+/** Anonymized case studies. Every statement was checked against the client projects; that evidence stays outside this public repository. */
 export function getCaseStudy(en: boolean): CaseStudy {
   return en ? english : german;
 }

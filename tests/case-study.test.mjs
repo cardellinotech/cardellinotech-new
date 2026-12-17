@@ -13,7 +13,13 @@ function texts(c) {
     ...c.facts.flatMap(fact => [fact.label, fact.value]),
     ...Object.values(c.rowLabels),
     ...c.cards.flatMap(card => [card.label, card.title, card.challenge, card.approach, card.result]),
-    c.stackLabel, ...c.stack, c.note, c.cta,
+    c.stackLabel, ...c.stack,
+    ...c.more.flatMap(brief => [
+      brief.label, brief.title,
+      ...brief.facts.flatMap(fact => [fact.label, fact.value]),
+      brief.challenge, brief.approach, brief.result, ...brief.stack,
+    ]),
+    c.note, c.cta,
   ];
 }
 
@@ -22,11 +28,14 @@ test('German and English case studies share one structure', () => {
     assert.deepEqual(c.cards.map(card => card.service), ['cicd', 'sre', 'platform', 'cloud']);
     assert.equal(c.title.length, 2);
     assert.equal(c.facts.length, 4);
+    assert.equal(c.more.length, 1);
+    for (const brief of c.more) assert.equal(brief.facts.length, 3);
     for (const text of texts(c)) assert.ok(typeof text === 'string' && text.trim().length > 0, 'every text is a non-empty string');
   }
   assert.deepEqual(de.cards.map(card => card.label), ['DevOps & CI/CD', 'Site Reliability Engineering', 'Platform Engineering', 'Cloud Engineering']);
   assert.deepEqual(en.cards.map(card => card.label), de.cards.map(card => card.label));
   assert.deepEqual(en.stack, de.stack);
+  assert.deepEqual(en.more.map(brief => brief.stack), de.more.map(brief => brief.stack));
   assert.equal(texts(en).length, texts(de).length);
 });
 
